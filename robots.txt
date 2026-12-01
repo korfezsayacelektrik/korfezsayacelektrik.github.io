@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://korfezsayacelektrik.github.io/sitemap.xml
