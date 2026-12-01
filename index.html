@@ -11,8 +11,9 @@
 <meta property="og:description" content="Körfez'de elektrikçi. Arıza, sigorta, kaçak akım rölesi, pano, priz ve tesisat. Kocaeli'nin bütün ilçelerine geliyoruz. Telefon: 0506 365 72 25">
 <meta property="og:url" content="https://korfezsayacelektrik.github.io/">
 <meta property="og:locale" content="tr_TR">
-<meta name="theme-color" content="#f8f9fb">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f2328'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6z' fill='%23fdfdfb'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#d9f7bd">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143d2b'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6z' fill='%23d9f7bd'/%3E%3C/svg%3E">
 <style>/* Tasarım kararları: site/DESIGN.md */
 @font-face { font-family: "Atkinson Next"; src: url(/fonts/atkinson-latin-ext.woff2) format("woff2"); font-weight: 200 800; font-display: swap;
 unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -23,251 +24,350 @@ unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, 
 @font-face { font-family: "Bricolage"; src: url(/fonts/bricolage-latin.woff2) format("woff2"); font-weight: 200 800; font-display: swap;
 unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
+color-scheme: light;
 --font-display: "Bricolage", "Segoe UI", sans-serif;
 --font-body: "Atkinson Next", "Segoe UI", sans-serif;
-/* 1.25 oranlı ölçek, taban 17px */
---text-sm: 0.875rem; --text-base: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.625rem; --text-2xl: 2.0625rem; --text-3xl: 2.5rem; --text-4xl: 3.25rem;
+--text-sm: 0.9375rem; --text-base: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 2rem; --text-3xl: 2.75rem; --text-4xl: 3.75rem;
 --space: 8px;
---radius: 12px;
---bg: oklch(0.985 0.004 250);
---surface: oklch(0.955 0.007 250);
---fg: oklch(0.25 0.02 255);
---muted: oklch(0.45 0.02 255);
---border: oklch(0.86 0.01 250);
---accent: oklch(0.47 0.1 50);       /* bakır, faz kablosunun kahvesi */
---accent-soft: oklch(0.94 0.025 60);
---accent-fg: oklch(0.985 0.004 250);
---star: oklch(0.72 0.14 75);
---focus: oklch(0.55 0.15 250);
-/* tesisat renkleri: faz, nötr, toprak */
---wire-brown: oklch(0.45 0.08 50);
---wire-blue: oklch(0.52 0.14 252);
---wire-green: oklch(0.58 0.14 145);
---wire-yellow: oklch(0.84 0.15 95);
+--radius: 22px;
+/* Koyu orman yeşili + açık taze yeşil + beyaz. Tek vurgu ailesi yeşil. */
+--forest: oklch(0.29 0.06 160);
+--forest-2: oklch(0.36 0.07 158);
+--mint: oklch(0.94 0.085 140);
+--mint-2: oklch(0.89 0.11 140);
+--paper: oklch(0.985 0.012 135);
+--white: oklch(1 0 0);
+--ink: oklch(0.27 0.05 160);
+--muted: oklch(0.42 0.04 160);
+--border: oklch(0.88 0.03 140);
+--star: oklch(0.8 0.15 85);
+--wire: oklch(0.82 0.16 95);
+--focus: oklch(0.55 0.15 150);
 --z-sticky: 10;
 --z-bar: 20;
 }
-@media (prefers-color-scheme: dark) {
-:root {
---bg: oklch(0.2 0.012 255);
---surface: oklch(0.25 0.014 255);
---fg: oklch(0.93 0.008 250);
---muted: oklch(0.74 0.015 250);
---border: oklch(0.36 0.015 255);
---accent: oklch(0.75 0.09 55);
---accent-soft: oklch(0.29 0.03 55);
---accent-fg: oklch(0.2 0.012 255);
---focus: oklch(0.72 0.12 250);
-}
-}
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-margin: 0; background: var(--bg); color: var(--fg);
-font: 400 var(--text-base)/1.55 var(--font-body);
-padding-bottom: 76px;
-}
-a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
-a:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus); border-radius: 6px; }
-h1, h2 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; margin: 0 0 calc(var(--space) * 2); }
-h1 { font-size: clamp(var(--text-2xl), 8vw, var(--text-4xl)); }
-h2 { font-size: var(--text-xl); }
-p { margin: 0 0 calc(var(--space) * 1.5); text-wrap: pretty; max-width: 60ch; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--text-base)/1.55 var(--font-body); padding-bottom: 76px; overflow-x: clip; }
+a { color: inherit; text-decoration-color: var(--forest-2); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 750; line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; margin: 0 0 calc(var(--space) * 2); }
+h1 { font-size: clamp(2.375rem, 9vw, var(--text-4xl)); }
+h2 { font-size: clamp(1.75rem, 5vw, var(--text-3xl)); }
+h3 { font-size: var(--text-lg); line-height: 1.2; }
+p { margin: 0 0 calc(var(--space) * 1.5); text-wrap: pretty; max-width: 62ch; }
 ul { list-style: none; padding: 0; margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
 .muted { color: var(--muted); }
 .small { font-size: var(--text-sm); }
-.lead { font-size: 1.125rem; line-height: 1.45; }
-.ic { width: 28px; height: 28px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-/* İmza: tesisat renkleri şeridi */
-.wires { height: 5px; background: linear-gradient(90deg,
-var(--wire-brown) 0 34%, var(--wire-blue) 34% 67%, var(--wire-green) 67% 83.5%, var(--wire-yellow) 83.5% 100%); }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-/* Üst çubuk: telefonda sadece ad. Geniş ekranda menü ve tek arama düğmesi */
-.top { border-bottom: 1px solid var(--border); background: var(--bg); }
-.top .wrap { display: flex; align-items: center; gap: 24px; min-height: 60px; }
-.name { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); text-decoration: none; line-height: 1.2; padding: 8px 0; }
-.name .ic { color: var(--accent); width: 26px; height: 26px; }
-.menu, .reach { display: none; }
-.menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-weight: 700; border-radius: 8px; }
-.menu a:hover { background: var(--surface); }
-main.wrap { padding-top: calc(var(--space) * 4); padding-bottom: calc(var(--space) * 4); min-width: 0; }
-section { margin: 0 0 calc(var(--space) * 6); }
-.hero { margin-bottom: calc(var(--space) * 4); }
-.hero p { margin: 0; }
-/* Görsel karolar */
-.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.tile { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 14px; height: 100%; min-height: 116px; padding: 16px;
-background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; font-weight: 700; line-height: 1.25; }
-.tile .ic { width: 38px; height: 38px; color: var(--accent); }
-.tile:hover { border-color: var(--accent); }
-.tile:active { transform: scale(0.98); }
-.tile.urgent { background: var(--accent-soft); border: 1.5px solid var(--accent); }
-.disc { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); }
-.tile.urgent .disc .ic { width: 28px; height: 28px; color: inherit; }
-.urgent h2 { margin-bottom: calc(var(--space) * 1.5); }
-/* Fiyat: telefonda büyük rakamlı satırlar, geniş ekranda kartlar */
-.pcs { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: calc(var(--space) * 1.5); }
-.pc { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; row-gap: 2px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); }
-.pl { grid-column: 1; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: var(--text-base); line-height: 1.25; }
-.pl .ic { width: 24px; height: 24px; color: var(--accent); }
-.pn { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 1.625rem; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.pn small { font-size: var(--text-sm); font-weight: 700; margin-left: 4px; color: var(--muted); letter-spacing: 0; }
-.pn.pt { font-size: var(--text-lg); }
-.pnote { grid-column: 1; font-size: var(--text-sm); color: var(--muted); line-height: 1.35; }
-/* İlçe çipleri: ad, büyük dakika, çubuk */
-.chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: calc(var(--space) * 1.5); }
-.chip { display: grid; gap: 2px; height: 100%; padding: 12px 10px 10px; border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; }
-a.chip:hover { border-color: var(--accent); }
-.an { font-weight: 700; font-size: var(--text-sm); line-height: 1.2; }
-.am { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.am small { font-size: var(--text-sm); margin-left: 3px; color: var(--muted); }
-.meter { display: block; height: 4px; margin-top: 6px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--w), var(--border) var(--w)); }
-/* Güven */
-.score { display: flex; align-items: center; gap: 16px; margin-bottom: calc(var(--space) * 2); }
-.score p { margin: 0; font-size: var(--text-lg); line-height: 1.2; }
-.score strong { font-family: var(--font-display); font-size: var(--text-3xl); }
-.score p span { display: block; font-size: var(--text-sm); color: var(--muted); margin-top: 4px; }
-.stars { position: relative; display: inline-block; line-height: 0; }
-.stars .ic { width: 28px; height: 28px; }
-.stars-bg { display: block; color: var(--border); white-space: nowrap; }
-.stars-fg { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: var(--star); white-space: nowrap; }
-.quotes { display: grid; gap: 12px; }
-.quote { margin: 0; padding: 16px; background: var(--surface); border-radius: var(--radius); }
-.quote blockquote { margin: 0; }
-.quote p { margin: 0 0 8px; font-size: var(--text-lg); line-height: 1.4; }
-.quote figcaption { color: var(--muted); font-size: var(--text-sm); }
-/* Bağlantı satırı */
-.more { margin: 0; }
-.more a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; }
-.more .ic { width: 20px; height: 20px; color: var(--accent); }
-/* Hizmet sayfası */
-.crumbs { display: flex; flex-wrap: wrap; align-items: center; font-size: var(--text-sm); color: var(--muted); margin-bottom: calc(var(--space) * 2); }
-.crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
-.crumbs span[aria-hidden] { margin: 0 8px; }
-.svc-head { display: flex; align-items: center; gap: 16px; margin-bottom: calc(var(--space) * 2); }
-.svc-head h1 { margin: 0; font-size: clamp(var(--text-xl), 6.5vw, var(--text-3xl)); }
-.bigic { display: grid; place-items: center; width: 64px; height: 64px; flex: none; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); }
-.bigic .ic { width: 38px; height: 38px; }
-.signs li { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--border); }
-.signs li:first-child { border-top: 1px solid var(--border); }
-.signs .ic { color: var(--accent); width: 30px; height: 30px; }
-.now { display: flex; gap: 12px; align-items: flex-start; margin-top: calc(var(--space) * 2); padding: 14px 16px; border: 1.5px solid var(--accent); border-radius: var(--radius); background: var(--accent-soft); }
-.now .ic { color: var(--accent); margin-top: 2px; }
-.now p { margin: 0; }
-.places { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.places li { padding: 10px 14px; border: 1px solid var(--border); border-radius: 999px; font-weight: 700; }
+.lead { font-size: 1.1875rem; line-height: 1.45; color: var(--muted); }
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+.sec { padding: calc(var(--space) * 8) 0; }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: calc(var(--space) * 3); }
+.sec-head h2 { margin: 0; }
+.all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; }
+/* Düğmeler */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--forest); color: var(--mint); font-weight: 700; font-size: 1.0625rem; text-decoration: none; border: 2px solid var(--forest); transition: background-color .2s, color .2s; }
+.btn:hover { background: var(--forest-2); }
+.btn.ghost { background: transparent; color: var(--forest); }
+.btn.ghost:hover { background: oklch(0.29 0.06 160 / 0.08); }
+.btn.light { background: var(--mint); color: var(--forest); border-color: var(--mint); }
+.btn.light:hover { background: var(--white); }
+.btn.line { background: transparent; color: var(--mint); border-color: var(--mint); }
+.btn.line:hover { background: oklch(1 0 0 / 0.1); }
+.btn.sm { min-height: 44px; padding: 0 18px; font-size: var(--text-sm); }
+/* Üst bilgi şeridi (kayar yazı) */
+.strip { background: var(--forest); color: var(--mint); font-size: var(--text-sm); overflow: hidden; white-space: nowrap; }
+.strip-in { display: inline-flex; gap: 40px; padding: 8px 0; animation: marquee 40s linear infinite; }
+.strip-in span::before { content: "\2022"; margin-right: 40px; opacity: .6; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+/* Üst çubuk */
+.top { position: relative; z-index: var(--z-sticky); background: var(--mint); }
+.sub-page .top { background: var(--paper); border-bottom: 1px solid var(--border); }
+.top .wrap { display: flex; align-items: center; gap: 24px; min-height: 68px; }
+.name { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); text-decoration: none; line-height: 1.1; padding: 10px 0; margin-right: auto; }
+.name .ic { width: 28px; height: 28px; padding: 5px; border-radius: 9px; background: var(--forest); color: var(--mint); box-sizing: content-box; }
+.menu, .top .call, .top .btn { display: none; }
+.menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; font-weight: 700; border-radius: 999px; }
+.menu a:hover { background: oklch(0.29 0.06 160 / 0.08); }
+.mnav { position: relative; }
+.mnav summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--forest); font-weight: 700; cursor: pointer; }
+.mnav summary::-webkit-details-marker { display: none; }
+.mnav nav { position: absolute; right: 0; top: 52px; background: var(--white); border-radius: 18px; padding: 8px; min-width: 200px; box-shadow: 0 8px 30px oklch(0.29 0.06 160 / 0.18); display: grid; }
+.mnav nav a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; font-weight: 700; text-decoration: none; border-radius: 12px; }
+.mnav nav a:hover { background: var(--mint); }
+main { min-width: 0; }
+/* İlk ekran */
+.hero { background: var(--mint); position: relative; overflow: hidden; padding: 28px 0 0; text-align: center; }
+.hero-text { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 2; }
+.rate { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: var(--text-sm); margin-bottom: 18px; }
+.rate b { font-family: var(--font-display); font-size: var(--text-lg); }
+.hero h1 { max-width: 13ch; margin-bottom: 14px; }
+.hero .lead { color: var(--forest); max-width: 36ch; margin-bottom: 24px; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.hero-trust { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; margin: 26px 0 0; }
+.hero-trust .ic { width: 28px; height: 28px; }
+.duo { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px auto 0; max-width: 520px; padding: 0 4px; align-items: end; }
+.duo .ph { border-radius: 26px 26px 0 0; overflow: hidden; background: var(--mint-2); }
+.duo .ph img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3/4; }
+.duo .ph.l { margin-bottom: 0; }
+.duo .ph.l img { transform: scaleX(-1); }
+.duo .ph.r { transform: translateY(-24px); border-radius: 26px; }
+.badge { position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; margin: -34px 0 0 -52px; z-index: 3; display: grid; place-items: center; border-radius: 50%; background: var(--white); color: var(--forest); }
+.badge svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 24s linear infinite; }
+.badge svg.ring text { font: 700 9.5px var(--font-body); fill: currentColor; }
+.badge .ic { width: 34px; height: 34px; stroke-width: 1.9; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* Hizmetler: yeşil bloklu fotoğraf kartları */
+.services { position: relative; }
+.cards { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 8px; scrollbar-width: thin; }
+.cards > li { flex: 0 0 78%; scroll-snap-align: start; }
+.card { display: flex; flex-direction: column; height: 100%; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; text-decoration: none; position: relative; }
+.card .pic { background: var(--mint-2); padding: 12px 12px 0; margin-bottom: -1px; border-radius: 0 0 0 0; }
+.card .pic > .pi { display: block; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; transform: translateY(0); }
+.card .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.card:hover .pic img { transform: scale(1.04); }
+.card .body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card .tag { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 750; font-size: var(--text-lg); line-height: 1.2; }
+.card .tag .ic { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: var(--mint); color: var(--forest); box-sizing: content-box; }
+.card p { font-size: var(--text-sm); color: var(--muted); margin: 0 0 8px; }
+.card .btn { align-self: flex-start; margin-top: auto; }
+.cards.grid { display: grid; grid-template-columns: 1fr; overflow: visible; margin: 0; padding: 0; }
+.wire { position: absolute; left: 0; right: 0; top: -46px; width: 100%; height: 110px; pointer-events: none; z-index: 0; display: none; }
+.wire path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+/* Tanıtım bloğu */
+.about { display: grid; gap: 28px; align-items: center; }
+.about h2 { max-width: 14ch; }
+.about-photos { position: relative; }
+.about-photos .big { border-radius: 28px; overflow: hidden; }
+.about-photos .big img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.stat { position: absolute; left: 14px; bottom: -22px; background: var(--forest); color: var(--mint); border-radius: 22px; padding: 16px 20px; display: flex; flex-direction: column; gap: 2px; }
+.stat b { font-family: var(--font-display); font-size: 2.25rem; line-height: 1; display: flex; align-items: center; gap: 8px; }
+.stat b .ic { width: 26px; height: 26px; color: var(--star); }
+.stat span { font-size: var(--text-sm); }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.facts li { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--mint); font-weight: 700; font-size: var(--text-sm); }
+/* Yorumlar */
+.reviews { background: var(--white); }
+.reviews .sec-head { justify-content: center; text-align: center; }
+.rv { display: grid; gap: 16px; }
+.rv figure { margin: 0; padding: 26px 24px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 18px; }
+.rv figure.hl { background: var(--forest); color: var(--white); border-color: var(--forest); }
+.rv .q { width: 34px; height: 34px; color: var(--forest-2); }
+.rv .hl .q { color: var(--mint-2); }
+.rv blockquote { margin: 0; font-size: 1.1875rem; line-height: 1.4; font-family: var(--font-display); font-weight: 600; }
+.rv figcaption { font-size: var(--text-sm); margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rv figcaption b { font-size: var(--text-base); }
+.stars { display: inline-block; position: relative; line-height: 0; color: var(--star); }
+.stars-bg { color: oklch(0.8 0.03 100 / 0.5); }
+.stars-fg { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; }
+.stars-bg, .stars-fg { display: inline-flex; }
+.stars .ic { width: 20px; height: 20px; stroke: none; }
 /* SSS */
-.faq h2 { font-size: var(--text-lg); }
-details { border-bottom: 1px solid var(--border); }
-details:first-of-type { border-top: 1px solid var(--border); }
-summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 10px 0; font-weight: 700; list-style: none; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; font-size: var(--text-xl); line-height: 1; color: var(--accent); flex: none; }
-details[open] summary::after { content: "\2212"; }
-summary:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus); border-radius: 6px; }
-details p { margin: 0 0 14px; color: var(--muted); }
-.foot { border-top: 1px solid var(--border); padding: calc(var(--space) * 2) 0; color: var(--muted); font-size: var(--text-sm); }
-.foot nav { display: flex; flex-wrap: wrap; gap: 0 8px; }
-.foot nav a { display: inline-flex; align-items: center; min-height: 44px; padding-right: 12px; font-weight: 700; color: var(--fg); }
-.foot p { margin: 0; }
-/* Telefonda altta tek arama satırı */
-nav.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-bar); display: grid; grid-template-columns: 1fr auto; gap: 8px;
-padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--border); }
-nav.bar a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 10px; text-decoration: none; font-weight: 700; }
-nav.bar .call { background: var(--fg); color: var(--bg); font-size: var(--text-base); white-space: nowrap; font-variant-numeric: tabular-nums; }
-nav.bar .call .ic { width: 22px; height: 22px; }
-nav.bar .call:active { background: var(--accent); }
-nav.bar .wa { padding: 0 18px; border: 1px solid var(--border); }
-@media (min-width: 640px) {
-.tiles { grid-template-columns: repeat(3, 1fr); }
-.pcs { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.pc { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 16px; }
-.pl { font-size: var(--text-sm); color: var(--muted); }
-.pn { text-align: left; }
-.chips { grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.quotes { grid-template-columns: 1fr 1fr; }
+.faq-grid { display: grid; gap: 28px; }
+.faq details { background: var(--white); border: 1px solid var(--border); border-radius: 20px; margin-bottom: 10px; }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 12px 20px; font-weight: 700; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; width: 12px; height: 12px; flex: none; border-right: 2.5px solid var(--forest); border-bottom: 2.5px solid var(--forest); transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s; }
+.faq details[open] { background: var(--mint); border-color: var(--mint-2); }
+.faq details[open] summary::after { transform: rotate(225deg); }
+.faq details p { padding: 0 20px 18px; margin: 0; max-width: none; }
+.faq-side .btn { margin-top: 8px; }
+/* Çağrı bandı */
+.cta { background: var(--forest); color: var(--white); border-radius: 32px; overflow: hidden; display: grid; margin: 0 0 calc(var(--space) * 6); }
+.cta-text { padding: 32px 24px 8px; }
+.cta h2 { color: var(--white); max-width: 16ch; }
+.cta p { color: var(--mint); max-width: 36ch; }
+.cta .hero-cta { justify-content: flex-start; margin-top: 8px; }
+.cta-photo img { width: 100%; height: 240px; object-fit: cover; object-position: 50% 40%; margin-top: 24px; }
+/* Alt sayfalar */
+.sub-hero { background: var(--mint); padding: 28px 0 40px; }
+.sub-hero-in { display: grid; gap: 24px; align-items: center; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: var(--text-sm); margin-bottom: 18px; color: var(--muted); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 32px; }
+.sub-hero h1 { font-size: clamp(2.125rem, 8vw, 3.5rem); max-width: 16ch; }
+.sub-hero .lead { color: var(--forest); }
+.sub-hero .photo { border-radius: 28px; overflow: hidden; }
+.sub-hero .photo img { width: 100%; max-height: 420px; aspect-ratio: 4/3; object-fit: cover; }
+.price-big { display: flex; flex-direction: column; margin: 18px 0 20px; }
+.price-big small { font-size: var(--text-sm); color: var(--muted); }
+.price-big b { font-family: var(--font-display); font-size: clamp(2.25rem, 9vw, 3.5rem); line-height: 1.05; }
+.sub-body { padding: calc(var(--space) * 6) 0 calc(var(--space) * 2); }
+.sub-body h2 { font-size: clamp(1.625rem, 4.5vw, 2.25rem); margin-bottom: 18px; }
+.two { display: grid; gap: 32px; }
+.signs li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.signs .ic { color: var(--forest); margin-top: 2px; }
+.now { margin-top: 20px; padding: 18px 20px; background: var(--mint); border-radius: 20px; max-width: none; }
+.rows .row { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.rows .row > a { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; width: 100%; text-decoration: none; min-height: 44px; }
+.rl { font-weight: 700; }
+.rl small { display: block; font-weight: 400; color: var(--muted); font-size: var(--text-sm); }
+.rn { font-family: var(--font-display); font-weight: 750; font-size: var(--text-lg); white-space: nowrap; }
+.page-h { padding: 40px 0 8px; }
+.page-h h1 { font-size: clamp(2.125rem, 8vw, 3.5rem); }
+.sub-other { padding-bottom: 40px; }
+/* Alt bilgi */
+.foot { background: var(--forest); color: var(--mint); padding: 48px 0 24px; overflow: hidden; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 20px; }
+.foot nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.foot p { margin: 0 0 6px; color: var(--mint-2); }
+.wordmark { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.25rem, 11.5vw, 10rem); line-height: .95; letter-spacing: -0.03em; text-transform: uppercase; color: var(--mint); margin: 28px 0 14px; white-space: normal; word-break: keep-all; }
+.credit { font-size: var(--text-sm); }
+/* Telefonda sabit alt çubuk */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-bar); display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--border); }
+.bar a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 1.0625rem; }
+.bar .call { background: var(--forest); color: var(--mint); }
+.bar .wa { background: var(--mint-2); color: var(--forest); }
+/* Belirme hareketi: yalnızca JS varsa ve kullanıcı hareketi kısmamışsa */
+.js .rise { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .rise.in { opacity: 1; transform: none; }
+@media (min-width: 700px) {
+.cards { margin: 0; padding: 0; overflow: visible; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cards > li { flex: none; }
+.rv { grid-template-columns: repeat(3, 1fr); }
+.rv figure.hl { transform: translateY(-14px); }
+.cta { grid-template-columns: 1.1fr 1fr; }
+.cta-text { padding: 48px 40px; align-self: center; }
+.cta-photo { height: 100%; }
+.cta-photo img { height: 100%; min-height: 320px; margin: 0; }
 }
 @media (min-width: 900px) {
 body { padding-bottom: 0; }
-nav.bar { display: none; }
-.top { position: sticky; top: 0; z-index: var(--z-sticky); }
-.top .wrap { min-height: 72px; }
+.bar, .mnav { display: none; }
 .menu { display: flex; gap: 4px; margin-right: auto; }
-.reach { display: flex; align-items: center; gap: 12px; }
-.reach .wa { display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border: 1px solid var(--border); border-radius: 10px; font-weight: 700; text-decoration: none; }
-.reach .call { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 10px; background: var(--fg); color: var(--bg);
-font-weight: 700; font-size: var(--text-lg); font-variant-numeric: tabular-nums; text-decoration: none; }
-.reach .call:hover { background: var(--accent); color: var(--accent-fg); }
-.reach .call .ic { width: 22px; height: 22px; }
-.name { margin-right: 8px; }
-main.wrap { padding-top: calc(var(--space) * 6); }
-.hero { margin-bottom: calc(var(--space) * 5); }
-.tiles { grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.tile { min-height: 132px; }
-.pcs { grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.chips { grid-template-columns: repeat(6, 1fr); }
-.svc .lead, .hero .lead { max-width: 44ch; }
+.name { margin-right: 0; }
+.top .wrap { gap: 28px; }
+.top .call { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; min-height: 44px; }
+.top .btn { display: inline-flex; min-height: 46px; }
+.menu { margin-left: auto; }
+.name { margin-right: 0; }
+.hero { padding: 56px 0 0; min-height: 600px; }
+.hero .wrap { position: relative; min-height: 544px; }
+.hero h1 { max-width: 14ch; }
+.duo { display: block; max-width: none; margin: 0; padding: 0; position: static; }
+.duo .ph { position: absolute; bottom: 0; width: 25%; border-radius: 32px 32px 0 0; }
+.duo .ph.l { left: 16px; }
+.duo .ph.r { right: 16px; transform: none; border-radius: 32px 32px 0 0; }
+.duo .ph img { aspect-ratio: 3/4; }
+.badge { left: auto; right: 24.5%; top: auto; bottom: 120px; margin: 0; transform: translateX(50%); }
+.hero-trust { margin-top: 44px; }
+.about { grid-template-columns: 1fr 1.05fr; gap: 64px; }
+.faq-grid { grid-template-columns: 1fr 1.5fr; gap: 64px; }
+.sub-hero-in { grid-template-columns: 1.1fr 1fr; gap: 56px; }
+.two { grid-template-columns: 1fr 1fr; gap: 64px; }
+.wire { display: block; }
 }
-@media print { nav.bar, .wires, .reach, .menu { display: none; } body { padding: 0; } }
+@media (min-width: 1100px) {
+.hero { min-height: 640px; }
+.hero .wrap { min-height: 584px; }
+.duo .ph { width: 27%; }
+.badge { right: 26.5%; }
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+.strip-in, .badge svg.ring { animation: none; }
+.strip { overflow-x: auto; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.js .rise { opacity: 1; transform: none; transition: none; }
+.card .pic img, .btn { transition: none; }
+.card:hover .pic img { transform: none; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Electrician","@id":"https://korfezsayacelektrik.github.io/#isletme","name":"Körfez Sayaç Elektrik","url":"https://korfezsayacelektrik.github.io/","telephone":"+905063657225","priceRange":"₺₺","address":{"@type":"PostalAddress","addressLocality":"Körfez","addressRegion":"Kocaeli","postalCode":"41780","addressCountry":"TR"},"areaServed":[{"@type":"City","name":"Körfez, Kocaeli"},{"@type":"City","name":"Derince, Kocaeli"},{"@type":"City","name":"İzmit, Kocaeli"},{"@type":"City","name":"Dilovası, Kocaeli"},{"@type":"City","name":"Gebze, Kocaeli"},{"@type":"City","name":"Gölcük, Kocaeli"},{"@type":"City","name":"Karamürsel, Kocaeli"},{"@type":"City","name":"Başiskele, Kocaeli"},{"@type":"City","name":"Kartepe, Kocaeli"},{"@type":"City","name":"Kandıra, Kocaeli"},{"@type":"City","name":"Darıca, Kocaeli"},{"@type":"City","name":"Çayırova, Kocaeli"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Gece veya hafta sonu geliyor musunuz?","acceptedAnswer":{"@type":"Answer","text":"Evet. 7 gün 24 saat çalışıyoruz. Gece 24.00 ile 07.00 arasında acil çıkış ücreti biraz daha yüksek, bunu telefonda baştan söylüyoruz."}},{"@type":"Question","name":"Ne kadar sürede gelirsiniz?","acceptedAnswer":{"@type":"Answer","text":"Körfez ve Derince'de genellikle 30 dakika içinde geliyoruz. İzmit ve Dilovası'nda bu süre 45 dakika civarı. Gebze, Gölcük ve diğer ilçeler için trafiğe göre süreyi telefonda söylüyoruz."}},{"@type":"Question","name":"Fiyatı gelmeden önce söylüyor musunuz?","acceptedAnswer":{"@type":"Answer","text":"Evet. Sorunu telefonda dinleyip yaklaşık fiyatı söylüyoruz. Yerinde fiyat değişecekse işe başlamadan önce haber veriyoruz."}},{"@type":"Question","name":"Malzemeyi siz mi getiriyorsunuz?","acceptedAnswer":{"@type":"Answer","text":"Sigorta, röle, priz gibi sık kullanılan malzemeler araçta oluyor. Malzemeyi siz almak isterseniz sadece işçilik ücreti alıyoruz."}},{"@type":"Question","name":"Sigorta neden sürekli atar?","acceptedAnswer":{"@type":"Answer","text":"En sık sebepler şunlar: aynı hatta çok fazla cihaz çalışıyordur, bir cihaz arızalıdır veya kablolarda bir yer ısınıp erimiştir. Sigortayı tekrar tekrar kaldırmayın. Önce cihazları fişten çekin. Yine atıyorsa arayın."}},{"@type":"Question","name":"Kaçak akım rölesi neden atar?","acceptedAnswer":{"@type":"Answer","text":"Kaçak akım rölesi, elektrik bir yerden toprağa ya da insana kaçtığında elektriği keser. Islanmış bir priz, arızalı bir çamaşır makinesi veya şofben en sık sebeplerdir. Röle sizi korumak için atar, iptal edilmemelidir."}},{"@type":"Question","name":"Hangi bölgelere geliyorsunuz?","acceptedAnswer":{"@type":"Answer","text":"Kocaeli'nin bütün ilçelerine geliyoruz: Körfez, Derince, İzmit, Gölcük, Karamürsel, Başiskele, Kartepe, Kandıra, Gebze, Darıca, Çayırova ve Dilovası."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Gece veya hafta sonu geliyor musunuz?","acceptedAnswer":{"@type":"Answer","text":"Evet. 7 gün 24 saat çalışıyoruz. Gece 24.00 ile 07.00 arasında acil çıkış ücreti biraz daha yüksek, bunu telefonda baştan söylüyoruz."}},{"@type":"Question","name":"Ne kadar sürede gelirsiniz?","acceptedAnswer":{"@type":"Answer","text":"Körfez ve Derince'de genellikle 30 dakika içinde geliyoruz. İzmit ve Dilovası'nda bu süre 45 dakika civarı. Gebze, Gölcük ve diğer ilçeler için trafiğe göre süreyi telefonda söylüyoruz."}},{"@type":"Question","name":"Fiyatı gelmeden önce söylüyor musunuz?","acceptedAnswer":{"@type":"Answer","text":"Evet. Sorunu telefonda dinleyip yaklaşık fiyatı söylüyoruz. Yerinde fiyat değişecekse işe başlamadan önce haber veriyoruz."}},{"@type":"Question","name":"Malzemeyi siz mi getiriyorsunuz?","acceptedAnswer":{"@type":"Answer","text":"Sigorta, röle, priz gibi sık kullanılan malzemeler araçta oluyor. Malzemeyi siz almak isterseniz sadece işçilik ücreti alıyoruz."}},{"@type":"Question","name":"Hangi bölgelere geliyorsunuz?","acceptedAnswer":{"@type":"Answer","text":"Kocaeli'nin bütün ilçelerine geliyoruz: Körfez, Derince, İzmit, Gölcük, Karamürsel, Başiskele, Kartepe, Kandıra, Gebze, Darıca, Çayırova ve Dilovası."}}]}</script>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 14H11l-1 7.5L19.5 10H13z"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M7 6.2a7.5 7.5 0 1 0 10 0"/></symbol><symbol id="i-breaker" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9.5 7.5h5"/><rect x="9.5" y="11.5" width="5" height="5.5" rx="1"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.5 3.2 5.5 5 5.500 10.500a5.500 5.500 0 0 1-11 0c0-2.200 1-3.500 2.200-4.500.1 1.800.8 2.800 1.800 3C10 8.500 10.500 5.500 12 3z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/><path d="M11.500 7.500 9 11h3l-1.500 3"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><rect x="7.500" y="6.500" width="4" height="5" rx=".8"/><rect x="12.500" y="6.500" width="4" height="5" rx=".8"/><path d="M7.500 15h9M7.500 18h5"/></symbol><symbol id="i-socket" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="9" cy="12" r="1.200"/><circle cx="15" cy="12" r="1.200"/><path d="M12 3.500v3M12 17.500v3"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M12 2.500v2"/><path d="M8 14a5.500 5.500 0 1 1 8 0c-1 1-1.300 1.800-1.300 3.500H9.300C9.300 15.800 9 15 8 14z"/><path d="M9.500 20.500h5"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5.500 9.500V20.500h13V9.500"/><path d="M10 20.500v-6h4v6"/></symbol><symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9.500 5.500 4h13L20 9.500"/><path d="M4 9.500a2.670 2.670 0 0 0 5.330 0 2.670 2.670 0 0 0 5.340 0 2.670 2.670 0 0 0 5.330 0"/><path d="M5.500 12.500v8h13v-8"/><path d="M10 20.500v-5h4v5"/></symbol><symbol id="i-ground" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M5 12h14"/><path d="M7.500 16h9"/><path d="M10 20h4"/></symbol><symbol id="i-meter" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 12 3.500-4"/><path d="M8 17h8"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l2 2H4z"/><path d="M10 21.500h4"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.500v-4l2-5.500h12l2 5.500v4z"/><path d="M6.500 16.500v3M17.500 16.500v3"/><path d="m12.500 9-2 3.500h3l-2 3"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.500 20h19z"/><path d="M12 9.500v5M12 17.200v.1"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.700v.1"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v3.500A2.500 2.500 0 0 1 17.500 21 14.500 14.500 0 0 1 3 6.500 2.500 2.500 0 0 1 5.500 4z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2.500 2.900 6.100 6.600.8-4.900 4.600 1.300 6.600-5.900-3.300-5.900 3.300 1.300-6.600L2.500 9.400l6.600-.8z"/></symbol></defs></svg>
-<div class="wires" aria-hidden="true"></div>
+<body class="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.500 4.500 14H11l-1 7.500L19.500 10H13z"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v3.500A2.500 2.500 0 0 1 17.500 21 14.500 14.500 0 0 1 3 6.500 2.500 2.500 0 0 1 5.500 4z"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.300-4.200A8 8 0 1 1 8.400 18.800z"/><path d="M9.500 8.800c.3 2.400 2.500 4.600 5 5.200l1.300-1.200-2-1.200-.9.700a4 4 0 0 1-2.100-2.100l.7-.9-1.200-2z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2.500 2.900 6.100 6.600.8-4.900 4.600 1.300 6.600-5.900-3.300-5.900 3.300 1.300-6.600L2.500 9.400l6.600-.8z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500 9.500 17 19 7.500"/></symbol><symbol id="i-circlecheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M7.500 12.500 10.500 15.500 16.500 9"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 18v-5.500C4 8.600 6 6.300 9.500 5.500l.6 1.500C8.300 7.600 7.500 8.800 7.400 10.500H10V18zm10 0v-5.500c0-3.900 2-6.200 5.500-7l.6 1.500c-1.800.6-2.600 1.800-2.700 3.500H20V18z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.400-4.400"/></symbol><symbol id="i-breaker" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.500"/><path d="M9.500 8.500h5v4h-5zM12 16v1.500"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M9 9v12M14.500 13v4"/></symbol><symbol id="i-socket" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.500v2.500M14.500 9.500v2.500M10 15.500h4"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.8.700-1.500 1.500-1.500 2.500h-4c0-1-.7-1.800-1.500-2.500z"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M3.500 11 12 4l8.500 7M6 9.500V20h12V9.500M10 20v-5h4v5"/></symbol><symbol id="i-shop" viewBox="0 0 24 24"><path d="m4 9 1.500-5h13L20 9M4 9v11h16V9M4 9a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0A2.700 2.700 0 0 0 20 9M10 20v-5h4v5"/></symbol><symbol id="i-ground" viewBox="0 0 24 24"><path d="M12 4v9M6 13h12M8 17h8M10.500 21h3"/></symbol><symbol id="i-meter" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="m12 12 3.200-3.200M7 12h1M16 12h1M12 7v1"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21h4"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-3l2-5h12l2 5v3zM4 16v2.500h3V16M17 16v2.500h3V16M7.500 12.500h.01M16.500 12.500h.01"/></symbol><symbol id="i-pliers" viewBox="0 0 24 24"><path d="M8 3 12 11M16 3l-4 8M12 11l-3 4v6M12 11l3 4v6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol></defs></svg>
+<div class="strip" aria-hidden="true"><div class="strip-in"><span>7/24 açık</span><span>Körfez ve Kocaeli'nin her ilçesi</span><span>Fiyatı gelmeden söyleriz</span><span>WhatsApp'tan yazabilirsiniz</span><span>7/24 açık</span><span>Körfez ve Kocaeli'nin her ilçesi</span><span>Fiyatı gelmeden söyleriz</span><span>WhatsApp'tan yazabilirsiniz</span><span>7/24 açık</span><span>Körfez ve Kocaeli'nin her ilçesi</span><span>Fiyatı gelmeden söyleriz</span><span>WhatsApp'tan yazabilirsiniz</span><span>7/24 açık</span><span>Körfez ve Kocaeli'nin her ilçesi</span><span>Fiyatı gelmeden söyleriz</span><span>WhatsApp'tan yazabilirsiniz</span></div></div>
 <header class="top"><div class="wrap">
 <a class="name" href="/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span>Körfez Sayaç Elektrik</span></a>
 <nav class="menu" aria-label="Sayfalar"><a href="/hizmetler/">Hizmetler</a><a href="/fiyatlar/">Fiyatlar</a><a href="/bolgeler/">Bölgeler</a></nav>
-<div class="reach"><a class="wa" href="https://wa.me/905063657225?text=Merhaba%2C%20elektrik%20i%C5%9Fi%20i%C3%A7in%20yaz%C4%B1yorum.">WhatsApp</a><a class="call" href="tel:+905063657225"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>0506 365 72 25</a></div>
+<a class="call" href="tel:+905063657225"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>0506 365 72 25</a>
+<a class="btn" href="https://wa.me/905063657225?text=Merhaba%2C%20elektrik%20i%C5%9Fi%20i%C3%A7in%20yaz%C4%B1yorum.">WhatsApp</a>
+<details class="mnav"><summary><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>Menü</summary><nav aria-label="Sayfalar"><a href="/hizmetler/">Hizmetler</a><a href="/fiyatlar/">Fiyatlar</a><a href="/bolgeler/">Bölgeler</a></nav></details>
 </div></header>
-<main class="wrap">
+<main>
 
 <section class="hero">
-<h1>Körfez'de elektrikçi</h1>
-<p class="lead">Evde ve iş yerinde elektrik işleri, her gün 24 saat. Sorununuzu aşağıdan seçin.</p>
+<div class="wrap">
+<div class="hero-text">
+<div class="rate"><span class="stars" role="img" aria-label="5 üzerinden 4,9"><span class="stars-bg"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span><span class="stars-fg" style="width:98%"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span></span><span><b>4,9</b> Google, 18 yorum</span></div>
+<h1>Körfez'in elektrikçisi, gece gündüz</h1>
+<p class="lead">Elektrik gittiyse arayın, fiyatı gelmeden söyleyelim.</p>
+<div class="hero-cta"><a class="btn" href="tel:+905063657225"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Ara</a><a class="btn ghost" href="https://wa.me/905063657225?text=Merhaba%2C%20elektrik%20i%C5%9Fi%20i%C3%A7in%20yaz%C4%B1yorum."><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp'tan yaz</a></div>
+<p class="hero-trust"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-circlecheck"/></svg>7/24 açık, Körfez'den Kocaeli'nin her yerine</p>
+</div>
+<div class="duo">
+<div class="ph l"><img src="/img/usta2.webp" width="1000" height="750" alt="Elektrik panosundaki sigortaları kontrol eden usta" sizes="(min-width: 900px) 27vw, 45vw" fetchpriority="high" decoding="async"></div>
+<div class="ph r"><img src="/img/usta1.webp" width="1000" height="750" alt="Elektrik panosunda matkapla çalışan usta" sizes="(min-width: 900px) 27vw, 45vw" fetchpriority="high" decoding="async"></div>
+<div class="badge"><svg class="ring" viewBox="0 0 104 104" aria-hidden="true"><defs><path id="rp" d="M52 52m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/></defs><text><textPath href="#rp" textLength="224" lengthAdjust="spacing">KÖRFEZ • 7/24 • ELEKTRİK •</textPath></text></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg></div>
+</div>
+</div>
 </section>
 
-<section class="urgent"><h2>Hemen lazım</h2>
-<ul class="tiles"><li><a class="tile urgent" href="/hizmetler/acil-elektrikci/"><span class="disc"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-power"/></svg></span><span>Elektrik gitti</span></a></li><li><a class="tile urgent" href="/hizmetler/sigorta-kacak-akim-rolesi/"><span class="disc"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-breaker"/></svg></span><span>Sigorta atıyor</span></a></li><li><a class="tile urgent" href="/hizmetler/acil-elektrikci/"><span class="disc"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg></span><span>Yanık kokusu, kıvılcım</span></a></li><li><a class="tile urgent" href="/hizmetler/topraklama-kontrolu/"><span class="disc"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg></span><span>Elektrik çarpıyor</span></a></li></ul>
+<section class="sec services" id="hizmetler">
+<svg class="wire" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 70C150 10 250 110 460 60S800 0 1000 55 1160 80 1210 40" stroke="oklch(0.29 0.06 160)" stroke-width="3"/><path d="M-10 70C150 10 250 110 460 60S800 0 1000 55 1160 80 1210 40" stroke="oklch(0.82 0.16 95)" stroke-width="3" stroke-dasharray="16 16"/></svg>
+<div class="wrap" style="position:relative;z-index:1">
+<div class="sec-head"><h2>Sorununuz ne?</h2><a class="all" href="/hizmetler/">Tüm hizmetler<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
+<ul class="cards">
+<li class="rise"><a class="card" href="/hizmetler/acil-elektrikci/"><span class="pic"><span class="pi"><img src="/img/acil.webp" width="800" height="1422" alt="Açık elektrik panosunda ölçü aletiyle çalışan elektrikçi" loading="lazy" decoding="async"></span></span><span class="body"><span class="tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>7/24 acil</span><p>Elektrik gitti ya da yanık kokusu varsa, her gün 24 saat geliyoruz.</p><span class="btn sm">Detay<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></span></a></li>
+<li class="rise"><a class="card" href="/hizmetler/elektrik-ariza/"><span class="pic"><span class="pi"><img src="/img/ariza.webp" width="900" height="675" alt="Eldivenli elektrikçi ölçü aletiyle pano bağlantısını test ediyor" loading="lazy" decoding="async"></span></span><span class="body"><span class="tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>Arıza bulma</span><p>Elektriğin neden gittiğini ölçü aletiyle bulup çoğunu aynı gelişte onarıyoruz.</p><span class="btn sm">Detay<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></span></a></li>
+<li class="rise"><a class="card" href="/hizmetler/sigorta-kacak-akim-rolesi/"><span class="pic"><span class="pi"><img src="/img/sigorta.webp" width="900" height="675" alt="Sıralı otomatik sigortalar ve mavi bağlantı kabloları" loading="lazy" decoding="async"></span></span><span class="body"><span class="tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-breaker"/></svg>Sigorta, röle</span><p>Sigortanın neden attığını bulup gerekirse sigortayı ya da kaçak akım rölesini değiştiriyoruz.</p><span class="btn sm">Detay<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></span></a></li>
+<li class="rise"><a class="card" href="/hizmetler/priz-anahtar-montaji/"><span class="pic"><span class="pi"><img src="/img/priz.webp" width="800" height="1198" alt="Duvardaki prizi tornavidayla sabitleyen eller" loading="lazy" decoding="async"></span></span><span class="body"><span class="tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-socket"/></svg>Priz, anahtar</span><p>Bozuk prizi değiştiriyor, gereken yere yeni priz hattı çekiyoruz.</p><span class="btn sm">Detay<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></span></a></li>
+<li class="rise"><a class="card" href="/hizmetler/avize-aydinlatma-montaji/"><span class="pic"><span class="pi"><img src="/img/avize.webp" width="800" height="1200" alt="Yanan kristal avize" loading="lazy" decoding="async"></span></span><span class="body"><span class="tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bulb"/></svg>Avize, aydınlatma</span><p>Avize, aplik, spot ve LED aydınlatmayı takıyoruz.</p><span class="btn sm">Detay<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></span></a></li>
+<li class="rise"><a class="card" href="/hizmetler/sarj-unitesi-montaji/"><span class="pic"><span class="pi"><img src="/img/sarj.webp" width="900" height="1200" alt="Kabloyla bağlı elektrikli araç şarj ünitesi" loading="lazy" decoding="async"></span></span><span class="body"><span class="tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-car"/></svg>Araç şarjı</span><p>Şarj ünitesi için panodan ayrı hat çekip üniteyi bağlıyoruz.</p><span class="btn sm">Detay<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></span></a></li>
+</ul>
+</div>
 </section>
 
-<section><h2>Hizmetler</h2>
-<ul class="tiles"><li><a class="tile" href="/hizmetler/acil-elektrikci/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span>7/24 acil</span></a></li><li><a class="tile" href="/hizmetler/elektrik-ariza/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>Arıza bulma</span></a></li><li><a class="tile" href="/hizmetler/sigorta-kacak-akim-rolesi/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-breaker"/></svg><span>Sigorta, röle</span></a></li><li><a class="tile" href="/hizmetler/sigorta-kutusu-pano/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-panel"/></svg><span>Sigorta kutusu</span></a></li><li><a class="tile" href="/hizmetler/priz-anahtar-montaji/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-socket"/></svg><span>Priz, anahtar</span></a></li><li><a class="tile" href="/hizmetler/avize-aydinlatma-montaji/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bulb"/></svg><span>Avize, aydınlatma</span></a></li><li><a class="tile" href="/hizmetler/daire-elektrik-tesisati/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-house"/></svg><span>Daire tesisatı</span></a></li><li><a class="tile" href="/hizmetler/dukkan-isyeri-tesisati/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shop"/></svg><span>Dükkân, iş yeri</span></a></li><li><a class="tile" href="/hizmetler/topraklama-kontrolu/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-ground"/></svg><span>Topraklama</span></a></li><li><a class="tile" href="/hizmetler/sayac-panosu-baglantisi/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-meter"/></svg><span>Sayaç panosu</span></a></li><li><a class="tile" href="/hizmetler/diafon-zil-montaji/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg><span>Diafon, zil</span></a></li><li><a class="tile" href="/hizmetler/sarj-unitesi-montaji/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-car"/></svg><span>Araç şarjı</span></a></li></ul>
+<section class="sec" style="padding-top:0">
+<div class="wrap about">
+<div class="rise">
+<h2>Körfez'de, her saatte, fiyatı önce söyleyen elektrikçi</h2>
+<p class="lead">Sorunu telefonda dinleyip yaklaşık fiyatı gelmeden söyleriz. Körfez ve Derince'ye genellikle 30 dakikada geliriz.</p>
+<ul class="facts"><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-circlecheck"/></svg>7/24 açık</li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-circlecheck"/></svg>Kocaeli'nin 12 ilçesi</li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-circlecheck"/></svg>Malzemeyi siz alabilirsiniz</li></ul>
+</div>
+<div class="about-photos rise"><div class="big"><img src="/img/guven.webp" width="900" height="675" alt="Açık sigorta kutusunun önünde matkapla çalışan elektrikçi" loading="lazy" decoding="async"></div>
+<div class="stat"><b>4,9<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></b><span>Google, 18 yorum</span></div></div>
+</div>
 </section>
 
-<section><h2>Fiyatlar</h2>
-<ul class="pcs"><li class="pc"><span class="pl"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>Servis, arıza tespiti</span><span class="pn">750–1.250<small>TL</small></span><span class="pnote">Arıza aynı gelişte onarılırsa ayrıca alınmaz.</span></li><li class="pc"><span class="pl"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>Gece acil çıkış</span><span class="pn">1.250–2.000<small>TL</small></span></li><li class="pc"><span class="pl"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-breaker"/></svg>Kaçak akım rölesi</span><span class="pn">750–1.250<small>TL</small></span><span class="pnote">Röle fiyatı hariç.</span></li><li class="pc"><span class="pl"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-socket"/></svg>Priz, anahtar, tanesi</span><span class="pn">200–350<small>TL</small></span><span class="pnote">Birden fazlasında indirim yapılır.</span></li></ul>
-<p class="muted small">İşçilik fiyatı, malzeme ayrı. Aralık 2026.</p>
-<p class="more"><a href="/fiyatlar/">Bütün fiyatlar<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></p>
+<section class="sec reviews">
+<div class="wrap">
+<div class="sec-head"><h2>Müşteriler ne diyor?</h2></div>
+<div class="rv">
+<figure class="rise"><svg class="ic q" aria-hidden="true" focusable="false"><use href="#i-quote"/></svg><blockquote>Zamanında müdahale, uygun fiyat ve kaliteli işçilik.</blockquote><figcaption><span class="stars" role="img" aria-label="5 üzerinden 4,9"><span class="stars-bg"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span><span class="stars-fg" style="width:98%"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span></span><span><b>Burak</b>, Google yorumu</span></figcaption></figure>
+<figure class="rise hl"><svg class="ic q" aria-hidden="true" focusable="false"><use href="#i-quote"/></svg><blockquote>Geç saatte olsa geldi, tespiti de çözümü de hızlıca buldu ve düzeltti. Körfez'deki en güvenilir, en beyefendi arkadaş.</blockquote><figcaption><span class="stars" role="img" aria-label="5 üzerinden 4,9"><span class="stars-bg"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span><span class="stars-fg" style="width:98%"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span></span><span><b>Ebru</b>, Google yorumu</span></figcaption></figure>
+<figure class="rise"><svg class="ic q" aria-hidden="true" focusable="false"><use href="#i-quote"/></svg><blockquote>Kaliteli, temiz işçilik. Memnun kaldım.</blockquote><figcaption><span class="stars" role="img" aria-label="5 üzerinden 4,9"><span class="stars-bg"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span><span class="stars-fg" style="width:98%"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span></span><span><b>Murat</b>, Google yorumu</span></figcaption></figure>
+</div>
+</div>
 </section>
 
-<section><h2>Kaç dakikada geliriz</h2>
-<ul class="chips"><li><a class="chip" href="/bolgeler/korfez/"><span class="an">Körfez</span><span class="am">15–30<small>dk</small></span><span class="meter" style="--w:50%"></span></a></li><li><a class="chip" href="/bolgeler/derince/"><span class="an">Derince</span><span class="am">20–30<small>dk</small></span><span class="meter" style="--w:50%"></span></a></li><li><a class="chip" href="/bolgeler/izmit/"><span class="an">İzmit</span><span class="am">30–45<small>dk</small></span><span class="meter" style="--w:75%"></span></a></li><li><a class="chip" href="/bolgeler/dilovasi/"><span class="an">Dilovası</span><span class="am">30–45<small>dk</small></span><span class="meter" style="--w:75%"></span></a></li><li><a class="chip" href="/bolgeler/gebze/"><span class="an">Gebze</span><span class="am">40–60<small>dk</small></span><span class="meter" style="--w:100%"></span></a></li><li><span class="chip"><span class="an">Gölcük</span><span class="am">45–60<small>dk</small></span><span class="meter" style="--w:100%"></span></span></li><li><span class="chip"><span class="an">Karamürsel</span><span class="am">~60<small>dk</small></span><span class="meter" style="--w:100%"></span></span></li><li><span class="chip"><span class="an">Başiskele</span><span class="am">~45<small>dk</small></span><span class="meter" style="--w:75%"></span></span></li><li><span class="chip"><span class="an">Kartepe</span><span class="am">~45<small>dk</small></span><span class="meter" style="--w:75%"></span></span></li><li><span class="chip"><span class="an">Kandıra</span><span class="am">~60<small>dk</small></span><span class="meter" style="--w:100%"></span></span></li><li><span class="chip"><span class="an">Darıca</span><span class="am">45–60<small>dk</small></span><span class="meter" style="--w:100%"></span></span></li><li><span class="chip"><span class="an">Çayırova</span><span class="am">45–60<small>dk</small></span><span class="meter" style="--w:100%"></span></span></li></ul>
-<p class="muted small">Körfez'den yola çıkıyoruz. Süreler yaklaşık, trafiğe göre değişir.</p>
-</section>
-
-<section class="trust"><h2>Müşteriler ne diyor</h2>
-<div class="score"><span class="stars" role="img" aria-label="5 üzerinden 4,9"><span class="stars-bg"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span><span class="stars-fg" style="width:98%"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span></span><p><strong>4,9</strong> / 5<span>Google'da 18 yorum</span></p></div>
-<div class="quotes"><figure class="quote"><blockquote><p>“Geç saatte olsa geldi, tespiti de çözümü de hızlıca buldu ve düzeltti. Körfez'deki en güvenilir, en beyefendi arkadaş.”</p></blockquote><figcaption>Ebru, Google yorumu</figcaption></figure>
-<figure class="quote"><blockquote><p>“Zamanında müdahale, uygun fiyat ve kaliteli işçilik.”</p></blockquote><figcaption>Burak, Google yorumu</figcaption></figure></div>
-
-</section>
-
-<section class="faq"><h2>Sık sorulan sorular</h2>
-<details><summary>Gece veya hafta sonu geliyor musunuz?</summary><p>Evet. 7 gün 24 saat çalışıyoruz. Gece 24.00 ile 07.00 arasında acil çıkış ücreti biraz daha yüksek, bunu telefonda baştan söylüyoruz.</p></details>
+<section class="sec faq">
+<div class="wrap faq-grid">
+<div class="faq-side"><h2>Sık sorulan sorular</h2><p class="lead">Aklınızdaki yoksa arayın, telefonda cevaplarız.</p><a class="btn ghost" href="tel:+905063657225"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Ara</a></div>
+<div><details><summary>Gece veya hafta sonu geliyor musunuz?</summary><p>Evet. 7 gün 24 saat çalışıyoruz. Gece 24.00 ile 07.00 arasında acil çıkış ücreti biraz daha yüksek, bunu telefonda baştan söylüyoruz.</p></details>
 <details><summary>Ne kadar sürede gelirsiniz?</summary><p>Körfez ve Derince'de genellikle 30 dakika içinde geliyoruz. İzmit ve Dilovası'nda bu süre 45 dakika civarı. Gebze, Gölcük ve diğer ilçeler için trafiğe göre süreyi telefonda söylüyoruz.</p></details>
 <details><summary>Fiyatı gelmeden önce söylüyor musunuz?</summary><p>Evet. Sorunu telefonda dinleyip yaklaşık fiyatı söylüyoruz. Yerinde fiyat değişecekse işe başlamadan önce haber veriyoruz.</p></details>
 <details><summary>Malzemeyi siz mi getiriyorsunuz?</summary><p>Sigorta, röle, priz gibi sık kullanılan malzemeler araçta oluyor. Malzemeyi siz almak isterseniz sadece işçilik ücreti alıyoruz.</p></details>
-<details><summary>Sigorta neden sürekli atar?</summary><p>En sık sebepler şunlar: aynı hatta çok fazla cihaz çalışıyordur, bir cihaz arızalıdır veya kablolarda bir yer ısınıp erimiştir. Sigortayı tekrar tekrar kaldırmayın. Önce cihazları fişten çekin. Yine atıyorsa arayın.</p></details>
-<details><summary>Kaçak akım rölesi neden atar?</summary><p>Kaçak akım rölesi, elektrik bir yerden toprağa ya da insana kaçtığında elektriği keser. Islanmış bir priz, arızalı bir çamaşır makinesi veya şofben en sık sebeplerdir. Röle sizi korumak için atar, iptal edilmemelidir.</p></details>
-<details><summary>Hangi bölgelere geliyorsunuz?</summary><p>Kocaeli'nin bütün ilçelerine geliyoruz: Körfez, Derince, İzmit, Gölcük, Karamürsel, Başiskele, Kartepe, Kandıra, Gebze, Darıca, Çayırova ve Dilovası.</p></details>
+<details><summary>Hangi bölgelere geliyorsunuz?</summary><p>Kocaeli'nin bütün ilçelerine geliyoruz: Körfez, Derince, İzmit, Gölcük, Karamürsel, Başiskele, Kartepe, Kandıra, Gebze, Darıca, Çayırova ve Dilovası.</p></details></div>
+</div>
 </section>
+
+<section class="wrap"><div class="cta rise">
+<div class="cta-text"><h2>Sorunu anlatın, fiyatı gelmeden söyleyelim</h2><p>Her gün 24 saat açığız. Arayın ya da WhatsApp'tan yazın.</p>
+<div class="hero-cta"><a class="btn light" href="tel:+905063657225"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Ara</a><a class="btn line" href="https://wa.me/905063657225?text=Merhaba%2C%20elektrik%20i%C5%9Fi%20i%C3%A7in%20yaz%C4%B1yorum."><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp'tan yaz</a></div></div>
+<div class="cta-photo"><img src="/img/usta3.webp" width="1000" height="667" alt="Duvarda priz hattı üzerinde çalışırken gülümseyen elektrikçi" loading="lazy" decoding="async"></div>
+</div></section>
 </main>
 <footer class="foot"><div class="wrap">
 <nav aria-label="Alt bağlantılar"><a href="/hizmetler/">Hizmetler</a><a href="/fiyatlar/">Fiyatlar</a><a href="/bolgeler/">Bölgeler</a></nav>
-<p>Körfez Sayaç Elektrik, Körfez, Kocaeli. Her gün 24 saat.</p>
+<p>Körfez, Kocaeli. Her gün 24 saat.</p>
+<p class="credit">Fotoğraflar: Pexels ve Unsplash.</p>
+<div class="wordmark" aria-hidden="true">Körfez Sayaç Elektrik</div>
 </div></footer>
-<nav class="bar" aria-label="İletişim"><a class="call" href="tel:+905063657225"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Ara: 0506 365 72 25</a><a class="wa" href="https://wa.me/905063657225?text=Merhaba%2C%20elektrik%20i%C5%9Fi%20i%C3%A7in%20yaz%C4%B1yorum.">WhatsApp</a></nav>
+<nav class="bar" aria-label="İletişim"><a class="call" href="tel:+905063657225"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>0506 365 72 25</a><a class="wa" href="https://wa.me/905063657225?text=Merhaba%2C%20elektrik%20i%C5%9Fi%20i%C3%A7in%20yaz%C4%B1yorum."><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp</a></nav>
+<script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".rise").forEach(function(n){o.observe(n)})})}else{document.documentElement.classList.remove("js")}</script>
 </body>
 </html>
